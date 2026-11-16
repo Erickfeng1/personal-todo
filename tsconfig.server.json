@@ -18,6 +18,7 @@
   },
   "include": [
     "api/**/*.ts",
+    "e2e/**/*.ts",
     "server/**/*.ts",
     "scripts/**/*.ts",
     "src/sync/**/*.ts",

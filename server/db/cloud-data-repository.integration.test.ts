@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { createTask } from '../../src/domain/task/task.rules'
 import { getSql } from './client'
+import { assertNonProductionDatabase } from './database-safety'
 import {
   CloudNotEmptyError,
   NeonCloudDataRepository,
@@ -29,6 +30,7 @@ describe.skipIf(!runIntegration)('NeonCloudDataRepository integration', () => {
   let repository: NeonCloudDataRepository
 
   beforeAll(async () => {
+    assertNonProductionDatabase()
     sql = getSql()
     repository = new NeonCloudDataRepository(sql)
     await clearUser()

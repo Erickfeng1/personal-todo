@@ -2,7 +2,7 @@
 
 ## Project
 
-This repository contains a personal, local-first task manager delivered as a responsive Web/PWA application. The MVP is single-user, requires no login, and stores task data locally.
+This repository contains a personal, cloud-backed task manager delivered as a responsive Web/PWA application. The application is single-user, protected by an access password, and stores business data exclusively in Neon through protected server APIs (D-020, CLOUD-001–003).
 
 ## Source of truth
 
@@ -36,11 +36,11 @@ If implementation and documentation disagree, stop and surface the conflict. Do 
 - Derive Eisenhower quadrants from `importance` and `urgency`; do not persist a duplicate quadrant field.
 - Keep custom tags separate from system importance/urgency classification.
 - Treat Inbox, Today, Upcoming, project, tag, and Completed pages as derived views over one task record.
-- Keep the MVP local-first; do not add authentication, cloud sync, collaboration, recurrence, reminders, or AI planning without an approved scope change.
+- Keep the approved single-user cloud architecture: password sessions, Neon as the sole persistent business source, and explicit legacy IndexedDB migration. Do not add multi-user authentication, offline write queues, collaboration, recurrence, reminders, or AI planning without an approved scope change.
 
 ## Architecture constraints
 
-- UI components must not access Dexie tables directly.
+- UI components must not access database tables directly. Daily business writes go through protected APIs; Dexie is only a legacy migration input.
 - Put domain rules in testable domain functions or application services.
 - Access persistence through repository interfaces and adapters.
 - Store local calendar dates as `YYYY-MM-DD`; store event timestamps as UTC ISO 8601.

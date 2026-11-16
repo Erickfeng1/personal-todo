@@ -6,6 +6,9 @@ import {
   unavailableCloudAuth
 } from '../../auth/cloud-auth-context'
 import { legacyLocalDataReader } from '../../data/migration/legacy-local-data'
+import { cloudStore } from '../../cloud/cloud-store'
+import { db } from '../../data/db'
+import { createTask } from '../../domain/task/task.rules'
 import { AccountSyncSection } from './AccountSyncSection'
 
 const statistics = {
@@ -76,5 +79,51 @@ describe('cloud access settings', () => {
     expect(
       await screen.findByRole('button', { name: '导入旧数据到云端' })
     ).toBeInTheDocument()
+  })
+  it('keeps legacy data on cancel and failure, then permits retry', async () => {
+    const task = createTask(
+      { title: 'Legacy migration fixture' },
+      { source: 'inbox' },
+      {
+        id: crypto.randomUUID(),
+        now: '2026-11-16T00:00:00.000Z',
+        sortOrder: 1
+      }
+    )
+    await db.tasks.put(task)
+    try {
+      const restore = vi
+        .spyOn(cloudStore, 'restore')
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValueOnce({ taskCount: 1, projectCount: 0, tagCount: 0 })
+      const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+      render(
+        <AccountSyncSection
+          statistics={{
+            activeTaskCount: 0,
+            completedTaskCount: 0,
+            deletedTaskCount: 0,
+            projectCount: 0,
+            tagCount: 0
+          }}
+        />
+      )
+      const button = await screen.findByRole('button', {
+        name: '导入旧数据到云端'
+      })
+      const user = userEvent.setup()
+      await user.click(button)
+      expect(restore).not.toHaveBeenCalled()
+      expect(await db.tasks.get(task.id)).toEqual(task)
+      confirm.mockReturnValue(true)
+      await user.click(button)
+      expect(await screen.findByText(/迁移失败/)).toBeInTheDocument()
+      expect(await db.tasks.get(task.id)).toEqual(task)
+      await user.click(button)
+      expect(restore).toHaveBeenCalledTimes(2)
+      expect(await db.tasks.get(task.id)).toEqual(task)
+    } finally {
+      await db.tasks.delete(task.id)
+    }
   })
 })

@@ -1,7 +1,7 @@
 # 数据模型与业务规则
 
 > 文档状态：MVP 基线 + Phase 5 已批准范围
-> 本地业务 Schema 版本：1（Phase 5 实现时递增）
+> 旧 IndexedDB Schema 版本：3（仅迁移读取）；云端 SQL migration：0001、0002；JSON 备份 schemaVersion：1
 > 存储目标：Neon PostgreSQL 是业务数据唯一事实来源；IndexedDB 仅作为旧数据迁移输入
 > 原则：领域模型不依赖具体 UI；日期语义明确；所有引用可校验
 

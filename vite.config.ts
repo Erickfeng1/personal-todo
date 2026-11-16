@@ -49,6 +49,7 @@ export default defineConfig({
     })
   ],
   test: {
+    include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts'],
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     restoreMocks: true

@@ -10,7 +10,7 @@
 - 任何持久业务写入以 Neon 事务成功为准；离线时不承诺业务写入。
 - 数据结构可版本化迁移和导出恢复。
 - 领域规则可独立测试，不依赖 React 组件。
-- 将来增加云同步时，不推翻页面和领域层。
+- 云端访问保持在 repository 边界内，不把数据库或会话细节引入页面和领域层。
 
 ## 2. 推荐技术栈
 
@@ -71,7 +71,7 @@ flowchart TB
     UI --> PWA["PWA & Offline Status"]
 ```
 
-Phase 5 在 Repository/Application Service 边界之后增加同步能力：
+旧 Phase 5 同步提案（已被 D-020 取代）曾在 Repository/Application Service 边界之后增加同步能力：
 
 ```mermaid
 flowchart LR
@@ -88,7 +88,7 @@ flowchart LR
     SYNC --> LOCAL
 ```
 
-IndexedDB 继续承担即时 UI、离线编辑和本地查询；PostgreSQL 承担跨设备持久化和版本事实。UI 仍不直接访问 Dexie，也不直接连接 PostgreSQL。
+上述旧提案中 IndexedDB 承担即时 UI、离线编辑和本地查询；当前 D-020 已取消这一路径，Neon 是唯一持久事实来源。UI 仍不直接访问 Dexie，也不直接连接 PostgreSQL。
 
 职责：
 
@@ -200,7 +200,7 @@ taskQueries.useToday(...)
 
 ### 8.1 缓存
 
-缓存应用壳：HTML、JS、CSS、图标和必要字体。任务数据只在 IndexedDB 中，不进入 Service Worker Cache。
+缓存应用壳：HTML、JS、CSS、图标和必要字体。业务 API 响应不进入 Service Worker Cache；任务仅持久化在 Neon。
 
 ### 8.2 更新
 
@@ -326,7 +326,7 @@ type AppErrorCode =
 - Today 计划与 deadline 独立。
 - 设置重要性/紧急性并按单一维度、完整象限和未分类筛选。
 - 导出 → 在隔离测试库恢复 → 数据一致。
-- 离线加载应用壳并创建任务。
+- 离线加载应用壳，验证创建失败且不显示保存成功、不写入本地。
 - 360px 移动端核心流程。
 
 ### 14.5 Phase 5 专项测试（当前）

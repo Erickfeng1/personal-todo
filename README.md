@@ -4,7 +4,7 @@
 
 ## 当前开发状态
 
-当前分支保留 Phase 0–4 的全部任务管理功能，并正在把持久化切换到 Phase 5 单用户云端架构：
+当前分支保留 Phase 0–4 的全部任务管理功能，持久化已切换到 Phase 5 单用户云端架构：
 
 - Inbox、Today、Upcoming、Completed 四个基础视图。
 - 只输入标题即可快速创建任务。
@@ -104,3 +104,7 @@ npm run auth:generate
 - 当前项目的 SPA 路由与安全响应头位于 `vercel.json`。
 
 产品范围、数据规则和验收场景以 [`docs/`](docs/) 为准。
+
+## 云端回归与运维
+
+当前规则以 D-020、CLOUD-001～003 为准。参见 [运行与回退](docs/cloud-operations.md) 和 [2026-11-16 验收记录](docs/verification-2026-11-16.md)。执行浏览器验收前先运行 `npm run build`，安装 Playwright 浏览器，再运行 `npm run test:e2e`；仅使用隔离测试数据库。
