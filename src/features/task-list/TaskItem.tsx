@@ -1,9 +1,12 @@
+import type { ReactNode } from 'react'
 import { ClassificationBadges } from './ClassificationBadges'
 import type { Task } from '../../domain/task/task.types'
 import type { Project } from '../../domain/project/project.types'
 import type { Tag } from '../../domain/tag/tag.types'
 
 interface TaskItemProps {
+  controls?: ReactNode
+  disabled?: boolean
   task: Task
   selected: boolean
   onSelect: (task: Task) => void
@@ -18,7 +21,9 @@ export function TaskItem({
   onSelect,
   onToggle,
   project,
-  taskTags
+  taskTags,
+  controls,
+  disabled = false
 }: TaskItemProps) {
   const isCompleted = task.status === 'completed'
 
@@ -26,6 +31,7 @@ export function TaskItem({
     <li className={`task-item${selected ? ' is-selected' : ''}`}>
       <button
         type="button"
+        disabled={disabled}
         className={`complete-toggle${isCompleted ? ' is-completed' : ''}`}
         aria-label={`${isCompleted ? '恢复' : '完成'}任务：${task.title}`}
         onClick={() => void onToggle(task)}
@@ -55,6 +61,7 @@ export function TaskItem({
           {taskTags.length > 2 ? <span>+{taskTags.length - 2}</span> : null}
         </span>
       </button>
+      {controls}
       <span className="task-arrow" aria-hidden="true">
         ›
       </span>

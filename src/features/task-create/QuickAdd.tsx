@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useId, useRef, useState, type FormEvent } from 'react'
 import { taskService } from '../../app/services'
 import { AppError } from '../../domain/shared/app-error'
 import type { CreateTaskContext } from '../../domain/task/task.types'
@@ -6,10 +6,17 @@ import { PlusIcon } from '../../components/icons'
 
 interface QuickAddProps {
   context: CreateTaskContext
+  label?: string
   placeholder: string
 }
 
-export function QuickAdd({ context, placeholder }: QuickAddProps) {
+export function QuickAdd({
+  context,
+  placeholder,
+  label = '新任务标题'
+}: QuickAddProps) {
+  const inputId = useId()
+  const errorId = useId()
   const [title, setTitle] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
@@ -43,17 +50,18 @@ export function QuickAdd({ context, placeholder }: QuickAddProps) {
         onSubmit={(event) => void handleSubmit(event)}
       >
         <PlusIcon className="quick-add-icon" />
-        <label className="sr-only" htmlFor="quick-add-input">
-          新任务标题
+        <label className="sr-only" htmlFor={inputId}>
+          {label}
         </label>
         <input
-          id="quick-add-input"
+          id={inputId}
+          data-quick-add="true"
           ref={inputRef}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           placeholder={placeholder}
           maxLength={300}
-          aria-describedby={error ? 'quick-add-error' : undefined}
+          aria-describedby={error ? errorId : undefined}
           aria-invalid={error !== null}
           disabled={isSaving}
         />
@@ -62,7 +70,7 @@ export function QuickAdd({ context, placeholder }: QuickAddProps) {
         </button>
       </form>
       {error ? (
-        <p id="quick-add-error" className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {error}
         </p>
       ) : null}

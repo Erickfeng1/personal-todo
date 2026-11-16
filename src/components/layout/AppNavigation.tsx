@@ -3,6 +3,7 @@ import {
   CompletedIcon,
   InboxIcon,
   ProjectsIcon,
+  QuadrantsIcon,
   SettingsIcon,
   TagsIcon,
   TodayIcon,
@@ -11,6 +12,7 @@ import {
 import { useCloudAuth } from '../../auth/cloud-auth-context'
 
 const navItems = [
+  { to: '/quadrants', label: '四象限', icon: QuadrantsIcon },
   { to: '/today', label: '今天', icon: TodayIcon },
   { to: '/inbox', label: '收集箱', icon: InboxIcon },
   { to: '/upcoming', label: '未来', icon: UpcomingIcon },

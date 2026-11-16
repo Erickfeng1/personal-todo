@@ -31,7 +31,7 @@ export default defineConfig({
         theme_color: '#f4f0e8',
         background_color: '#f4f0e8',
         display: 'standalone',
-        start_url: '/today',
+        start_url: '/quadrants',
         icons: [
           {
             src: '/app-icon.svg',

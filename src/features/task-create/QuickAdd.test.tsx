@@ -1,11 +1,14 @@
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { taskService } from '../../app/services'
 import { QuickAdd } from './QuickAdd'
 
 describe('QuickAdd', () => {
-  afterEach(() => vi.restoreAllMocks())
+  afterEach(() => {
+    cleanup()
+    vi.restoreAllMocks()
+  })
 
   it('creates an Inbox task, clears the input, and keeps focus', async () => {
     const user = userEvent.setup()

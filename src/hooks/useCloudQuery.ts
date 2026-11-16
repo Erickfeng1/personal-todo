@@ -3,7 +3,8 @@ import { cloudStore } from '../cloud/cloud-store'
 
 export function useCloudQuery<T>(
   query: () => Promise<T>,
-  dependencies: unknown[]
+  dependencies: unknown[],
+  keepPreviousData = false
 ): T | undefined {
   const version = useSyncExternalStore(
     cloudStore.subscribe,
@@ -25,5 +26,7 @@ export function useCloudQuery<T>(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [version, ...dependencies])
 
-  return result?.key === queryKey ? result.value : undefined
+  return result?.key === queryKey || keepPreviousData
+    ? result?.value
+    : undefined
 }

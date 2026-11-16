@@ -807,3 +807,27 @@
 ## 8. 2026-11-16 云端回归
 
 本轮统一 AGENTS 与当前 D-020 架构，新增可重复执行的隔离云端 E2E。命令、结果、已知限制见 [本轮验收记录](./verification-2026-11-16.md)，环境与回退步骤见 [云端操作手册](./cloud-operations.md)。当前“离线通过”仅指应用壳和失败提示，不代表离线写入。历史签字不自动等同于本轮所有人工项通过。
+
+## 9. MVP-015 四象限验收
+
+| 场景 | 级别 | 步骤与预期 |
+|---|---|---|
+| AC-054 默认首页与布局 | Blocker | 解锁根路径进入 /quadrants；PWA start_url 一致；桌面 2×2，360px 纵向，无横向溢出；今天页面保留。 |
+| AC-055 象限内创建 | Blocker | 四区分别创建并刷新；分类正确，Inbox=false，日期为空；每次仅一个 entity 写入。第二输入框草稿不因第一框提交而清除。 |
+| AC-056 移动与分类 | Blocker | 桌面手柄跨象限/未分类拖入、手机菜单和键盘菜单移动，刷新后位置保持；日期/项目/标签/备注/Inbox 保持；同象限无写入。 |
+| AC-057 任务生命周期 | Blocker | 完成移出，撤销返回；Completed 恢复按分类归位；详情修改和清除分类正确归组；删除/撤销恢复。 |
+| AC-058 保存失败与可访问性 | Blocker | 离线创建保留草稿，移动失败保留原分类；请求中阻止重复，409 提示刷新；唯一 ID/错误关联，n 焦点及菜单键盘操作可用。 |
+
+需求映射：MVP-015 → AC-054～AC-058；仍适用 CLOUD-001～003 云端安全与持久化约束。
+
+## 10. MVP-015 本轮验收记录（2026-11-16）
+
+- 基线：b28a061，加当前未提交的 MVP-015 改动；未操作正式数据库、未部署。
+- `npm run format:check`、`npm run lint`、`npm run typecheck`、`npm run build`：通过。
+- `npm run test:run`：86 passed；6 项数据库测试按配置在普通运行中跳过。
+- `npm run test:integration`：6 passed，真实隔离 Neon。
+- 原有 `e2e/cloud.spec.ts`：Chromium 和 360px 各通过，覆盖原有云端保存/备份恢复回归。
+- `npm run test:e2e -- e2e/quadrants.spec.ts --project=chromium --project=mobile`：最终 2 passed，AC-054～058 通过。覆盖四区单次写入、独立草稿、原生手柄跨区及滚动拖动、菜单/键盘数字选择、同区不提交、详情清除分类、元数据保留、完成/恢复/撤销/删除、移动失败和离线草稿。
+- 桌面与手机截图位于测试输出中的 `quadrants-ready.png`、`quadrants.png`；桌面截图已目视核验，360px 无横向溢出。PWA 产物 `start_url=/quadrants`。
+- 拖拽测试使用真实鼠标按下、移动启动、保持按下滚动、目标 hover 与释放，避免一体化 dragTo 在源卡片被滚出视口前未触发 dragstart 的自动化问题。四象限卡片关闭 content-visibility 跳过渲染，保持拖动期间源 DOM 可呈现。
+- 未覆盖真实手机和本轮 Firefox/Safari 实机；已有 Firefox 自动化启动环境阻塞不计为本功能通过。未执行线上验收或生产替换恢复。

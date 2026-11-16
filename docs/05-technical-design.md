@@ -518,3 +518,9 @@ GET  /api/sync/pull?cursor=<opaque>&limit=<bounded>
 6. 释放锁并更新用户可见状态。
 
 重试使用指数退避和随机抖动，并设置上限；认证错误不盲目重试，等待重新登录；校验错误和协议错误标记为需要处理，不能无限重放。
+
+## 22. MVP-015 四象限首页
+
+复用任务仓库与分类更新服务；象限创建由 `CreateTaskContext` 的 quadrant 来源携带两个分类，领域创建函数构造完整实体后一次保存。分组由纯函数计算，不新增 API、数据库字段或 migration。桌面原生 HTML 拖放，所有设备使用原生选择菜单作为等价操作，不增加依赖。
+
+四象限查询使用可选 keepPreviousData 保留刷新间隙的组件状态，避免清除其他区域的未提交草稿；其余查询保持原行为。QuickAdd 通过 React useId 分配输入和错误 ID，快捷键通过 data-quick-add 定位。

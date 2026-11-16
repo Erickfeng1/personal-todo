@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { QuadrantsPage } from '../pages/QuadrantsPage'
 import { App } from './App'
 import { CompletedPage } from '../pages/CompletedPage'
 import { InboxPage } from '../pages/InboxPage'
@@ -15,7 +16,8 @@ export const router = createBrowserRouter([
     path: '/',
     element: <App />,
     children: [
-      { index: true, element: <Navigate to="/today" replace /> },
+      { index: true, element: <Navigate to="/quadrants" replace /> },
+      { path: 'quadrants', element: <QuadrantsPage /> },
       { path: 'today', element: <TodayPage /> },
       { path: 'inbox', element: <InboxPage /> },
       { path: 'upcoming', element: <UpcomingPage /> },
@@ -25,7 +27,7 @@ export const router = createBrowserRouter([
       { path: 'tags/:tagId', element: <TagDetailPage /> },
       { path: 'completed', element: <CompletedPage /> },
       { path: 'settings', element: <SettingsRoute /> },
-      { path: '*', element: <Navigate to="/today" replace /> }
+      { path: '*', element: <Navigate to="/quadrants" replace /> }
     ]
   }
 ])

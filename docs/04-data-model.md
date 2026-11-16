@@ -100,6 +100,7 @@ interface Task {
 
 - 从 Inbox 快速创建：`inbox = true`。
 - 从 Today 创建：`inbox = false` 且 `plannedDate = today`。
+- 从四象限创建：一次设置对应 importance/urgency，`inbox = false`，两个日期为空。移动分类不改变其他字段；无持久化 quadrant 字段。
 - 从项目页创建：`inbox = false` 且设置当前 `projectId`。
 - 设置项目或计划日期时，默认 `inbox = false`。
 - 仅增加备注、重要性、紧急性、截止日期或标签，不自动移出 Inbox；用户仍可能需要后续决定归属和行动日期。

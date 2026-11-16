@@ -19,6 +19,15 @@ function IconBase({ children, ...props }: IconProps) {
   )
 }
 
+export function QuadrantsIcon(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M12 3v18M3 12h18" />
+    </IconBase>
+  )
+}
+
 export function TodayIcon(props: IconProps) {
   return (
     <IconBase {...props}>

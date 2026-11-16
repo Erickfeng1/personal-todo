@@ -83,7 +83,8 @@ Inbox、Today、Upcoming、项目、标签和 Completed 都由同一份任务数
 ## 6. MVP 目标
 
 - 完成任务创建、编辑、计划、截止、完成、恢复和删除闭环。
-- 提供 Inbox、Today、Upcoming、Projects、Tags、Completed 视图。
+- 默认进入四象限首页，提供 Inbox、Today、Upcoming、Projects、Tags、Completed 视图。
+- 在象限内直接创建待办，桌面可拖动分类，手机可通过菜单移动；未分类任务单列。
 - 支持设置重要性与紧急性，并按单一维度、四象限或未分类状态筛选。
 - 支持搜索、基础筛选和排序。
 - 在刷新、关闭浏览器、切换浏览器和设备后读取同一份云端数据。

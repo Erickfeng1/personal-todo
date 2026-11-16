@@ -47,6 +47,7 @@ export interface UpdateTaskDetailsInput {
 }
 
 export type CreateTaskContext =
+  | { source: 'quadrant'; importance: TaskImportance; urgency: TaskUrgency }
   | { source: 'inbox' }
   | { source: 'today'; today: LocalDate }
   | { source: 'project'; projectId: UUID }

@@ -44,7 +44,7 @@ export function useTaskKeyboard({
         !event.altKey
       ) {
         event.preventDefault()
-        document.querySelector<HTMLInputElement>('#quick-add-input')?.focus()
+        document.querySelector<HTMLInputElement>('[data-quick-add]')?.focus()
       }
     }
 
