@@ -5,9 +5,6 @@ const scrypt = promisify(nodeScrypt)
 const KEY_LENGTH = 32
 
 export async function hashPassword(password: string): Promise<string> {
-  if (password.length < 12) {
-    throw new Error('访问密码至少需要 12 个字符')
-  }
   const salt = randomBytes(16)
   const derived = (await scrypt(password, salt, KEY_LENGTH)) as Buffer
   return `scrypt$${salt.toString('base64url')}$${derived.toString('base64url')}`

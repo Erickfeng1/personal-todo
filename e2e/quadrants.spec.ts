@@ -11,7 +11,7 @@ test('MVP-015: quadrant capture, movement, lifecycle and failures', async ({
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
-  await page.getByLabel('访问密码').fill('e2e-only-password')
+  await page.getByLabel('访问密码').fill('e2e-only-password1')
   await page.getByRole('button', { name: '解锁并加载云端数据' }).click()
   await expect(page).toHaveURL(/\/quadrants$/)
   const secondInput = page.getByLabel('重要但不紧急的新任务标题')

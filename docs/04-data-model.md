@@ -1,7 +1,7 @@
 # 数据模型与业务规则
 
 > 文档状态：MVP 基线 + Phase 5 已批准范围
-> 旧 IndexedDB Schema 版本：3（仅迁移读取）；云端 SQL migration：0001、0002；JSON 备份 schemaVersion：1
+> 旧 IndexedDB Schema 版本：3（仅迁移读取）；云端 SQL migration：0001、0002、0003；JSON 备份 schemaVersion：1
 > 存储目标：Neon PostgreSQL 是业务数据唯一事实来源；IndexedDB 仅作为旧数据迁移输入
 > 原则：领域模型不依赖具体 UI；日期语义明确；所有引用可校验
 
@@ -607,3 +607,7 @@ sync_bootstraps
 6. 客户端收到完成确认后设置 `bootstrapState='ready'`；整个过程中不清空本地业务表。
 
 JSON 业务备份继续使用第 11 节格式，不包含认证和同步内部表。已启用同步时执行“替换恢复”必须先暂停同步，并在事务前取得恢复前业务快照：备份中新增或变化的实体生成 upsert；恢复前存在但备份中不存在的已同步实体生成 delete；已有实体沿用已知 `serverRevision`。业务表替换、同步元数据重建和 outbox 生成必须在同一个本地事务中完成。用户再次明确确认后才推送，服务端仍执行版本检查；因此恢复不能绕过冲突保护直接覆盖云端。
+
+## 单用户密码覆盖记录
+
+`single_user_passwords` 以 `owner_id` 为主键，仅保存修改后的 `password_hash`。没有记录时使用服务端初始密码哈希。修改以预期哈希为条件写入，首次修改以主键约束处理竞争。认证记录独立于业务设置和 JSON 备份。

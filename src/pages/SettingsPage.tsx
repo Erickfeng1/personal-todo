@@ -14,6 +14,7 @@ import type {
 } from '../domain/settings/settings.types'
 import { useDataStatistics, useSettings } from '../hooks/useSettings'
 import { AccountSyncSection } from '../features/account-sync/AccountSyncSection'
+import { ChangePasswordSection } from '../features/account-sync/ChangePasswordSection'
 
 function backupFileName(exportedAt: string): string {
   const date = new Date(exportedAt)
@@ -158,6 +159,7 @@ export function SettingsPage() {
       ) : null}
 
       <AccountSyncSection statistics={statistics} />
+      <ChangePasswordSection />
 
       <section className="settings-section" aria-labelledby="appearance-title">
         <div className="settings-section-header">

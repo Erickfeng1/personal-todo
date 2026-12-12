@@ -2217,3 +2217,27 @@ input:disabled {
     display: none;
   }
 }
+
+.password-fields {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 24rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.password-fields label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.password-fields input {
+  width: 100%;
+  padding: 0.55rem;
+  font: inherit;
+}
+
+.password-fields button {
+  justify-self: start;
+}

@@ -7,7 +7,7 @@ import { hashPassword } from '../server/auth/password-hash.js'
 
 assertNonProductionDatabase()
 process.env.SINGLE_USER_ID = `e2e-${randomUUID()}`
-process.env.SINGLE_USER_PASSWORD_HASH = await hashPassword('e2e-only-password')
+process.env.SINGLE_USER_PASSWORD_HASH = await hashPassword('e2e-only-password1')
 process.env.SINGLE_USER_SESSION_SECRET = randomUUID() + randomUUID()
 process.env.APP_ORIGINS = 'http://127.0.0.1:4173'
 const routes = {
@@ -92,6 +92,9 @@ async function cleanup() {
       process.env.SINGLE_USER_ID
     ])
   }
+  await sql.query('DELETE FROM single_user_passwords WHERE owner_id = $1', [
+    process.env.SINGLE_USER_ID
+  ])
   process.exit(0)
 }
 process.on('SIGTERM', () => void cleanup())

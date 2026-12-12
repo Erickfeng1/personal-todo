@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { AuthVerifier } from './auth-verifier.js'
+import type { SingleUserPasswordStore } from '../db/single-user-password.js'
 import { parseAuthEnv } from '../env.js'
 
 export const SESSION_COOKIE_NAME = 'personal_todo_session'
@@ -101,21 +102,30 @@ export function clearSessionCookie(production: boolean): string {
     .join('; ')
 }
 
-export function createSingleUserAuthVerifier(): AuthVerifier {
+export function passwordSessionSecret(
+  secret: string,
+  storedHash: string | null
+): string {
+  return storedHash === null
+    ? secret
+    : sign(`password-session:${storedHash}`, secret)
+}
+
+export function createSingleUserAuthVerifier(
+  passwords?: SingleUserPasswordStore
+): AuthVerifier {
   const environment = parseAuthEnv()
   return {
-    authenticate(request) {
+    async authenticate(request) {
       const token = readCookie(request, SESSION_COOKIE_NAME)
-      const valid =
-        token !== null &&
-        verifySessionToken(
-          token,
-          environment.SINGLE_USER_SESSION_SECRET,
-          environment.SINGLE_USER_ID
-        )
-      return Promise.resolve(
-        valid ? { userId: environment.SINGLE_USER_ID } : null
+      if (!token) return null
+      const hash = (await passwords?.read(environment.SINGLE_USER_ID)) ?? null
+      const valid = verifySessionToken(
+        token,
+        passwordSessionSecret(environment.SINGLE_USER_SESSION_SECRET, hash),
+        environment.SINGLE_USER_ID
       )
+      return valid ? { userId: environment.SINGLE_USER_ID } : null
     }
   }
 }

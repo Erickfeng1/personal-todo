@@ -83,3 +83,48 @@ describe('auth session handler', () => {
     expect(response.status).toBe(429)
   })
 })
+
+it('requires a session and permits only one concurrent password replacement', async () => {
+  await configure()
+  let storedHash: string | null = null
+  const replace = vi.fn(
+    async (_owner: string, expected: string | null, next: string) => {
+      await Promise.resolve()
+      if (storedHash !== expected) return false
+      storedHash = next
+      return true
+    }
+  )
+  const handler = createAuthSessionHandler(
+    {
+      isLocked: vi.fn().mockResolvedValue(false),
+      recordFailure: vi.fn(),
+      reset: vi.fn()
+    },
+    { read: () => Promise.resolve(storedHash), replace }
+  )
+  const request = (method: string, body: object, cookie = '') =>
+    new Request('https://todo.example/api/auth/session', {
+      method,
+      headers: { origin: 'https://todo.example', cookie },
+      body: JSON.stringify(body)
+    })
+  const password = 'correct horse battery staple'
+  const change = { password, newPassword: 'Testpass12' }
+  expect((await handler(request('PATCH', change))).status).toBe(401)
+  const login = await handler(request('POST', { password }))
+  const cookie = login.headers.get('set-cookie')?.split(';')[0] ?? ''
+  for (const newPassword of ['Testpass1', 'abcdefghij', '1234567890']) {
+    expect(
+      (await handler(request('PATCH', { password, newPassword }, cookie)))
+        .status
+    ).toBe(400)
+  }
+  expect(replace).not.toHaveBeenCalled()
+  const responses = await Promise.all([
+    handler(request('PATCH', change, cookie)),
+    handler(request('PATCH', change, cookie))
+  ])
+  expect(responses.map(({ status }) => status).sort()).toEqual([200, 409])
+  expect((await handler(request('POST', { password }))).status).toBe(401)
+})

@@ -7,7 +7,7 @@ test('CLOUD-001/002: unlock, persist, second session, complete, offline and expi
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/inbox')
-  await page.getByLabel('访问密码').fill('e2e-only-password')
+  await page.getByLabel('访问密码').fill('e2e-only-password1')
   await page.getByRole('button', { name: '解锁并加载云端数据' }).click()
   const title = `验收-${crypto.randomUUID()}`
   await page.getByLabel('新任务标题').fill(title)
@@ -18,7 +18,7 @@ test('CLOUD-001/002: unlock, persist, second session, complete, offline and expi
   const second = await browser.newContext()
   const other = await second.newPage()
   await other.goto('/inbox')
-  await other.getByLabel('访问密码').fill('e2e-only-password')
+  await other.getByLabel('访问密码').fill('e2e-only-password1')
   await other.getByRole('button', { name: '解锁并加载云端数据' }).click()
   await expect(other.getByText(title, { exact: true })).toBeVisible()
   const completeResponse = page.waitForResponse(

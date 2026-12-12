@@ -38,7 +38,7 @@ Phase 5 增量技术栈：
 | 访问保护 | Node `crypto.scrypt` + HMAC HttpOnly Cookie | 单用户密码校验与短期会话 |
 | 边界校验 | Zod | API、环境变量、领域 payload 和数据库结果校验 |
 
-Clerk spike 与同步协议是历史验证记录，现行选择见 D-020。访问密码只以 scrypt 哈希放入服务端环境变量；会话签名密钥、数据库连接串和固定 owner 均不由客户端提供。当前应用不应仅为了访问保护而从 Vite 迁移到 Next.js。
+Clerk spike 与同步协议是历史验证记录，现行选择见 D-020。首次登录使用服务端环境变量中的 scrypt 哈希。自助修改后的 scrypt 哈希保存在 Neon 专用认证表中；会话签名密钥、数据库连接串和固定 owner 均不由客户端提供。当前应用不应仅为了访问保护而从 Vite 迁移到 Next.js。
 
 约束：开始实现时锁定版本并提交 lockfile；不要在没有明确用途时增加状态管理、请求缓存或 UI 大型组件库。
 
