@@ -2090,53 +2090,87 @@ input:disabled {
 .quadrant-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 30px;
+  gap: 18px;
+  margin-top: 24px;
 }
 .quadrant {
+  --accent: var(--ink-soft);
   min-width: 0;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--ink-soft);
-  border-radius: 16px;
-  background: var(--paper);
+  padding: clamp(16px, 1.6vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line-soft));
+  border-radius: 18px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--accent) 10%, var(--paper)),
+    var(--paper) 80%
+  );
 }
 .quadrant-important-urgent {
-  border-top-color: #b65c48;
+  --accent: #af5948;
+  --cell: 0 0;
 }
 .quadrant-important-not-urgent {
-  border-top-color: #648675;
+  --accent: #558471;
+  --cell: 100% 0;
 }
 .quadrant-not-important-urgent {
-  border-top-color: #b68b48;
+  --accent: #ae853d;
+  --cell: 0 100%;
 }
 .quadrant-not-important-not-urgent {
-  border-top-color: #7a83a3;
+  --accent: #7680a3;
+  --cell: 100% 100%;
 }
 .quadrant-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.quadrant-grid .quadrant-header::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  flex: none;
+  background:
+    linear-gradient(var(--accent) 0 0) var(--cell) / 9px 9px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--paper) 9px 11px),
+    repeating-linear-gradient(0deg, transparent 0 9px, var(--paper) 9px 11px),
+    color-mix(in srgb, var(--accent) 28%, var(--paper));
+  border-radius: 3px;
 }
 .quadrant-header h2 {
   margin: 0;
   font-size: 18px;
 }
 .quadrant-header > span {
-  color: var(--ink-soft);
+  margin-inline-start: auto;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  color: var(--ink);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
-.quadrant .quick-add {
-  gap: 8px;
-  padding-inline: 10px;
+.quadrant .quick-add-wrap {
+  margin-top: 0;
 }
-.quadrant .quick-add input {
-  min-width: 0;
+.quadrant .quick-add {
+  min-height: 46px;
+  gap: 8px;
+  padding: 4px 5px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: none;
+}
+.quadrant .quick-add:focus-within {
+  border-color: var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
 .quadrant .quick-add button {
-  padding-inline: 12px;
+  min-height: 36px;
+  min-width: 56px;
+  border-radius: 8px;
   flex-shrink: 0;
 }
 .quadrant-empty,
@@ -2145,55 +2179,73 @@ input:disabled {
   font-size: 13px;
   line-height: 1.7;
 }
+.quadrant-empty {
+  padding: 16px;
+  margin-bottom: 0;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  text-align: center;
+}
 .quadrant-task-list {
-  margin-top: 18px;
+  margin-top: 12px;
 }
 .quadrant-task-list .task-item {
   content-visibility: visible;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 14px 10px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 12px;
+  background: var(--paper-strong);
+  border-radius: 12px;
 }
-.quadrant-task-list .task-content {
-  flex: 1;
-  min-width: 0;
+.quadrant-task-list .complete-toggle {
+  width: 24px;
+  height: 24px;
+  align-self: start;
+}
+.quadrant-task-list .task-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .quadrant-task-list .task-arrow {
   display: none;
 }
 .quadrant-task-controls {
+  grid-column: 1 / -1;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 8px;
-  width: 100%;
+  gap: 4px;
 }
-.quadrant-task-controls select {
+.quadrant-task-controls select,
+.quadrant-drag-handle {
   max-width: 100%;
-  padding: 8px;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  min-height: 32px;
+  padding: 4px 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid transparent;
+  border-radius: 6px;
   font: inherit;
   font-size: 12px;
 }
+.quadrant-task-controls select:hover,
+.quadrant-drag-handle:hover {
+  background: var(--paper);
+  border-color: var(--line);
+}
 .quadrant-drag-handle {
-  padding: 6px 10px;
-  min-height: 36px;
   cursor: grab;
-  background: transparent;
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
-  border-radius: 8px;
 }
 .quadrant-drag-handle:active {
   cursor: grabbing;
 }
 .quadrant.is-drop-target {
-  outline: 3px dashed var(--orange);
-  outline-offset: -6px;
+  outline: 3px dashed var(--accent);
+  outline-offset: -5px;
 }
 .quadrant-unclassified {
   margin-top: 20px;
